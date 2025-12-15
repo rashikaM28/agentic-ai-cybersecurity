@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Anomaly Detection Agent</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header><h1>Anomaly Detection Agent</h1><span>Status: <span id="agent-status">Active</span></span></header>
+  <main>
+    <section>
+      <h2>Recent Anomalies</h2>
+      <table>
+        <tr><th>Timestamp</th><th>Source</th><th>Severity</th></tr>
+        <tr><td>2025-12-05 10:00</td><td>Firewall</td><td>High</td></tr>
+        <tr><td>2025-12-05 09:45</td><td>Endpoint</td><td>Medium</td></tr>
+      </table>
+    </section>
+    <section>
+      <h2>Trend Graph</h2>
+      <div id="trend-graph">[Graph Placeholder]</div>
+    </section>
+    <section>
+      <h2>Configuration Panel</h2>
+      <div>Threshold: <input type="number" value="5"></div>
+      <div>Detection Model: <select><option>Isolation Forest</option><option>Autoencoder</option></select></div>
+    </section>
+  </main>
+  <footer>
+    <button>Export Logs</button>
+    <span>Azure Sentinel Integration: Enabled</span>
+  </footer>
+</body>
+</html>

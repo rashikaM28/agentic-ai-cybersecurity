@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Agents Overview</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="modern-layout" data-active="agents">
+  <div id="app-header"></div>
+  <main>
+    <section class="panel language-toolbar">
+      <div class="language-toolbar__copy">
+        <p class="eyebrow" data-res="languageSwitcher.label"></p>
+        <p class="muted" data-res="languageSwitcher.helper"></p>
+      </div>
+      <div class="language-toolbar__control">
+        <label for="locale-select" data-res="languageSwitcher.ariaLabel"></label>
+        <select id="locale-select"></select>
+      </div>
+    </section>
+
+    <section class="panel agents-hero specialized-router">
+      <div id="specialized-grid" class="specialized-grid"></div>
+    </section>
+
+    <section class="panel prompt-interface">
+      <div class="panel-header stacked">
+        <div>
+          <h3 data-res="promptConsole.heading"></h3>
+          <p class="muted" data-res="promptConsole.description"></p>
+        </div>
+        <span class="badge" data-res="promptConsole.badge"></span>
+      </div>
+      <div class="prompt-grid">
+        <div id="prompt-console"></div>
+      </div>
+    </section>
+    <section class="card-grid agent-stats" id="agent-stats"></section>
+
+    <section class="agent-grid" id="agent-grid"></section>
+
+    <section class="panel agent-table">
+      <div class="panel-header">
+        <h3 data-res="insights.heading"></h3>
+        <button class="toolbar-btn ghost" data-res="insights.export"></button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr id="insights-head"></tr>
+          </thead>
+          <tbody id="insights-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+
+  </main>
+  <script src="assets/strings.js"></script>
+  <script src="assets/agents-page.js"></script>
+  <script src="assets/header.js"></script>
+</body>
+</html>

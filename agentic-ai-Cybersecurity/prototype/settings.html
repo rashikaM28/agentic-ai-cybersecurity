@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="modern-layout" data-active="settings">
+  <div id="app-header"></div>
+  <main>
+    <section class="overview-header">
+      <h2>Platform Settings</h2>
+      <p style="margin:0;color:#8c83b2;">Tune global preferences and integrations for the multi-agent security platform.</p>
+    </section>
+    <section class="settings-section">
+      <h2>General</h2>
+      <div>
+        <label>System Name: <input type="text" value="Cybersecurity Multi-Agent System"></label>
+      </div>
+      <div>
+        <label>Timezone: <select><option>UTC</option><option>PST</option><option>EST</option></select></label>
+      </div>
+    </section>
+    <section class="settings-section">
+      <h2>Notifications</h2>
+      <div>
+        <label><input type="checkbox" checked> Enable Email Alerts</label>
+      </div>
+      <div>
+        <label><input type="checkbox"> Enable SMS Alerts</label>
+      </div>
+    </section>
+    <section class="settings-section">
+      <h2>Integration</h2>
+      <div>
+        <label>Azure Integration: <input type="checkbox" checked></label>
+      </div>
+      <div>
+        <label>Defender Sync: <input type="checkbox"></label>
+      </div>
+    </section>
+    <section class="settings-section">
+      <h2>Security</h2>
+      <div>
+        <label>Multi-Factor Authentication: <input type="checkbox" checked></label>
+      </div>
+      <div>
+        <label>Password Policy: <select><option>Strong</option><option>Medium</option><option>Weak</option></select></label>
+      </div>
+    </section>
+    <section class="settings-section" style="text-align:right;">
+      <button>Save Settings</button>
+    </section>
+  </main>
+  <script src="assets/header.js"></script>
+</body>
+</html>

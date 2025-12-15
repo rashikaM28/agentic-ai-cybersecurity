@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cybersecurity Multi-Agent Dashboard</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="modern-layout" data-active="dashboard">
+  <div id="app-header"></div>
+  <main>
+    <section class="overview-header">
+      <h2>Live Operations Overview</h2>
+      <p style="margin:0;color:#8c83b2;">Monitor real-time security signals across agents, networks, and user activity.</p>
+    </section>
+    <section class="threat-map">
+      <h2>Threat Visualization</h2>
+      <div id="threat-visualization">[Map Placeholder]</div>
+    </section>
+    <section class="summary-cards">
+      <div class="card">Total anomalies detected: <span id="anomaly-count">0</span></div>
+      <div class="card">Malware signatures matched: <span id="malware-count">0</span></div>
+      <div class="card">Suspicious network events: <span id="network-count">0</span></div>
+      <div class="card">User behavior deviations: <span id="user-deviation-count">0</span></div>
+    </section>
+    <section class="workflow-canvas">
+      <h2>Workflow Canvas</h2>
+      <div id="canvas">[Drag-and-drop orchestration placeholder]</div>
+    </section>
+  </main>
+  <footer>
+    <div class="status-chip">Compliance Status: <span id="compliance-status">Compliant</span></div>
+    <div class="status-chip">System Health: <span id="system-health">Healthy</span></div>
+    <div class="status-chip">Connected: <span id="azure-status">Azure</span></div>
+  </footer>
+  <script src="assets/header.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Logs & Reports</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="modern-layout" data-active="logs">
+  <div id="app-header"></div>
+  <main>
+    <section class="overview-header">
+      <h2>Logs &amp; Reports</h2>
+      <p style="margin:0;color:#8c83b2;">Review recent security activity and export compliance-ready summaries.</p>
+    </section>
+    <section class="card-panel">
+      <h2>System Logs</h2>
+      <table>
+        <tr><th>Timestamp</th><th>Event</th><th>Severity</th></tr>
+        <tr><td>2025-12-05 10:00</td><td>Agent started</td><td>Info</td></tr>
+        <tr><td>2025-12-05 09:55</td><td>Anomaly detected</td><td>Warning</td></tr>
+        <tr><td>2025-12-05 09:50</td><td>Malware signature updated</td><td>Info</td></tr>
+      </table>
+    </section>
+    <section class="card-panel">
+      <h2>Reports</h2>
+      <ul class="link-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <li><a href="#">Daily Threat Report (PDF)</a></li>
+        <li><a href="#">Weekly Activity Summary (PDF)</a></li>
+        <li><a href="#">Export All Logs (CSV)</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <span>Export and compliance tools available.</span>
+  </footer>
+  <script src="assets/header.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Behavior Agent</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header><h1>User Behavior Agent</h1><span>Baseline Model Version: <span id="model-version">1.0.3</span></span></header>
+  <main>
+    <section>
+      <h2>Behavior Deviation Graph</h2>
+      <div id="deviation-graph">[Graph Placeholder]</div>
+    </section>
+    <section>
+      <h2>User Profiles Table</h2>
+      <table>
+        <tr><th>User</th><th>Risk Score</th></tr>
+        <tr><td>alice</td><td>7.2</td></tr>
+        <tr><td>bob</td><td>3.1</td></tr>
+      </table>
+    </section>
+    <section>
+      <h2>Configuration Panel</h2>
+      <div>Baseline Update: <button>Update</button></div>
+      <div>Threshold: <input type="number" value="5"></div>
+    </section>
+  </main>
+  <footer>
+    <button>Export Incidents to Sentinel</button>
+  </footer>
+</body>
+</html>

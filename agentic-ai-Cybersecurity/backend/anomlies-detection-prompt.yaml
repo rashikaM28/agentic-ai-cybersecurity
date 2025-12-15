@@ -1,0 +1,101 @@
+summary: >-
+    Build modular, scalable backend code that provisions two Microsoft Agent Framework participants
+    (Anomaly Detection + Network Traffic Analysis) and executes them concurrently through the
+    AgentWorkflowBuilder. The agents must ingest Azure diagnostic data via MCP connections,
+    analyze anomalies using deterministic algorithms, and return actionable intelligence.
+
+requirements:
+    - Use Microsoft Agent Framework Workflows (ConcurrentBuilder/AgentWorkflowBuilder) so both agents run in parallel.
+    - Keep all code inside the backend directory with clean separation of concerns and reusable modules.
+    - Fetch Azure resource logs/telemetry through the MCP server + Azure portal APIs before processing.
+    - Apply predefined anomaly-detection algorithms for consistency and observability.
+    - Ensure the solution stays maintainable, testable, and ready for production deployment.
+    - Follow the shared guidance in `backend/prompt-instructions.md` when authoring new prompts or agent instructions.
+
+agents:
+    anomaly:
+        name: azure_anomaly_agent
+        instructions: >-
+            You are an Azure Anomaly Detection Agent. Given system logs, telemetry streams, or performance
+            metrics, return concise, factual insights about detected anomalies. Highlight unusual patterns,
+            deviations, or risks plus their potential impact on reliability, security, or cost. Recommend
+            optimizations, remediation steps, or preventative actions. Responses must be structured,
+            quantitative, and grounded in the provided evidence.
+        sample_creation: |-
+            anomaly_agent = chat_client.create_agent(
+                    instructions=(
+                            "You are an Azure Anomaly Detection Agent. Given a prompt containing system logs, telemetry data,"
+                            " or performance metrics, provide concise, factual insights about anomalies detected."
+                    ),
+                    name="azure_anomaly_agent",
+            )
+    network:
+        name: azure_network_agent
+        instructions: >-
+            You are an Azure Network Analysis Agent. When provided with network telemetry, flow logs, or
+            configuration snippets, describe performance, reliability, and security posture. Identify lateral
+            movement, bottlenecks, or compliance risks, and explain downstream impact. Recommend scaling,
+            optimization, or remediation tactics with quantitative backing.
+        sample_creation: |-
+            network_agent = chat_client.create_agent(
+                    instructions=(
+                            "You are an Azure Network Analysis Agent. Given a prompt containing network telemetry, traffic flows,"
+                            " or configuration data, provide concise, factual insights about network performance,"
+                            " reliability, and security."
+                    ),
+                    name="azure_network_agent",
+            )
+
+workflow:
+    builder_example: |-
+        from agent_framework import ConcurrentBuilder
+
+        workflow = (
+                ConcurrentBuilder()
+                .participants([anomaly_agent, network_agent])
+                .build()
+        )
+    execution_example: |-
+        from agent_framework import WorkflowOutputEvent
+
+        output_evt: WorkflowOutputEvent | None = None
+        async for event in workflow.run_stream("Analyze the latest Azure Sentinel logs for unusual behavior"):
+                if isinstance(event, WorkflowOutputEvent):
+                        output_evt = event
+
+        if output_evt:
+                print("===== Final Aggregated Conversation (messages) =====")
+                messages: list[ChatMessage] | Any = output_evt.data
+                for i, msg in enumerate(messages, start=1):
+                        name = msg.author_name if msg.author_name else "user"
+                        print(f"{'-' * 60}\n\n{i:02d} [{name}]:\n{msg.text}")
+
+azure_integrations:
+    - Deploy Azure Anomaly Detector or Azure AI Services to bootstrap statistical scoring.
+    - Integrate Microsoft Sentinel UEBA for behavior baselining.
+    - Pull NSG, firewall, and VM diagnostics via MCP server bindings.
+
+sample_output: |-
+    ===== Final Aggregated Conversation (messages) =====
+    ------------------------------------------------------------
+    01 [user]:
+    Analyze Azure Firewall and Sentinel telemetry for cost spikes plus lateral movement.
+    ------------------------------------------------------------
+    02 [azure_anomaly_agent]:
+    **Insights**
+    - CPU surge (p95=87%) on VMSS-prod-west at 02:13 UTC, deviating 42% above rolling baseline.
+    - Sentinel UEBA flagged user a-1290 for anomalous elevation attempts spanning 4 regions.
+    **Opportunities**
+    - Rebalance workloads to east2 scale set and auto-tune anomaly thresholds nightly.
+    ------------------------------------------------------------
+    03 [azure_network_agent]:
+    **Network Findings**
+    - Spoke-to-spoke traffic spiked 3.1x with new lateral flows traversing custom route tables.
+    - Firewall deny rate rose to 18% due to misconfigured service tags on subnet-prod-02.
+    **Recommendations**
+    - Enforce Just-In-Time access on NSGs, rotate shared keys, and pin critical routes via Azure Policy.
+
+
+
+
+

@@ -1,0 +1,93 @@
+{
+  "info": {
+    "name": "Agentic AI Cybersecurity API",
+    "_postman_id": "0d2f4e76-9d22-4a8a-9b5a-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for backend API endpoints with sample request bodies."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8001" }
+  ],
+  "item": [
+    {
+      "name": "[1] List MCP Methods",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/mcp-methods", "host": ["{{baseUrl}}"], "path": ["api", "mcp-methods"] }
+      }
+    },
+    {
+      "name": "[2] MCP Prompt Dispatch (translate)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"please translate\",\n  \"text\": \"Hello world\",\n  \"to\": \"fr\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/prompt-dispatch-mcp", "host": ["{{baseUrl}}"], "path": ["api", "prompt-dispatch-mcp"] }
+      }
+    },
+    {
+      "name": "[3] Direct Translate",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Hello world\",\n  \"to\": \"es\",\n  \"from_lang\": \"en\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/translate", "host": ["{{baseUrl}}"], "path": ["api", "translate"] }
+      }
+    },
+    {
+      "name": "[4] Anomaly Detection (single)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"metricKey\": \"TotalBytesSent\",\n  \"series\": [\n    {\n      \"name\": \"cpu\",\n      \"points\": [\n        { \"timestamp\": \"2024-01-01T00:00:00Z\", \"value\": 0.1 },\n        { \"timestamp\": \"2024-01-01T00:05:00Z\", \"value\": 0.2 }\n      ]\n    }\n  ]\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/anomaly-detection", "host": ["{{baseUrl}}"], "path": ["api", "anomaly-detection"] }
+      }
+    },
+    {
+      "name": "[5] Network Analysis (single)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"timestamp\": \"2024-01-01T00:00:00Z\",\n  \"flowRecord\": \"ALLOW TCP 10.0.0.4:443 -> 10.0.0.5:55000\",\n  \"sourceIp\": \"10.0.0.4\",\n  \"destinationIp\": \"10.0.0.5\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/network-analysis", "host": ["{{baseUrl}}"], "path": ["api", "network-analysis"] }
+      }
+    },
+    {
+      "name": "[6] Concurrent Triple (anomaly + network + translator)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"anomaly\": {\n    \"metricKey\": \"TotalBytesSent\",\n    \"series\": [\n      { \"name\": \"cpu\", \"points\": [ { \"timestamp\": \"2024-01-01T00:00:00Z\", \"value\": 0.1 } ] }\n    ]\n  },\n  \"network\": {\n    \"timestamp\": \"2024-01-01T00:00:00Z\",\n    \"flowRecord\": \"ALLOW TCP 10.0.0.4:443 -> 10.0.0.5:55000\"\n  },\n  \"translator\": {\n    \"prompt\": \"translate\",\n    \"text\": \"Hello\",\n    \"to\": \"fr\"\n  }\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/concurrent-stage", "host": ["{{baseUrl}}"], "path": ["api", "concurrent-stage"] }
+      }
+    },
+    {
+      "name": "[7] Prompt → Agents (anomaly/network/both)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"run both\",\n  \"anomalyPayload\": { \"metricKey\": \"TotalBytesSent\" },\n  \"networkPayload\": {\n    \"timestamp\": \"2024-01-01T00:00:00Z\",\n    \"flowRecord\": \"ALLOW TCP 10.0.0.4:443 -> 10.0.0.5:55000\"\n  },\n  \"text\": \"Hello\",\n  \"to\": \"de\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/prompt-dispatch", "host": ["{{baseUrl}}"], "path": ["api", "prompt-dispatch"] }
+      }
+    }
+  ]
+}
